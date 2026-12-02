@@ -308,23 +308,30 @@ form?.addEventListener('submit', async (e) => {
     return;
   }
 
-  if (!cfg.formspreeId) {
-    const body = `${d.message}\n\n— ${d.name} (${d.email})\n${d.topic ?? ''}`;
-    location.href = `mailto:${cfg.email}?subject=${encodeURIComponent(d.subject)}&body=${encodeURIComponent(body)}`;
-    msg.textContent = cfg.t.opening;
-    return;
-  }
-
   const btn = form.querySelector<HTMLButtonElement>('button[type=submit]');
   if (btn) btn.disabled = true;
   msg.textContent = cfg.t.sending;
   try {
-    const res = await fetch(`https://formspree.io/f/${cfg.formspreeId}`, {
+    // Con formspreeId usa Formspree; si está vacío, FormSubmit (gratis, sin cuenta) envía a cfg.email.
+    const data = new FormData(form);
+    if (!cfg.formspreeId) {
+      data.append('_subject', `Portafolio: ${d.subject}`);
+      data.append('_template', 'table');
+      data.append('_captcha', 'false');
+    }
+    const url = cfg.formspreeId
+      ? `https://formspree.io/f/${cfg.formspreeId}`
+      : `https://formsubmit.co/ajax/${cfg.email}`;
+    const res = await fetch(url, {
       method: 'POST',
       headers: { Accept: 'application/json' },
-      body: new FormData(form),
+      body: data,
     });
     if (!res.ok) throw new Error(String(res.status));
+    if (!cfg.formspreeId) {
+      const json = await res.json().catch(() => ({}));
+      if (String(json.success) !== 'true') throw new Error(json.message ?? 'formsubmit');
+    }
     form.reset();
     msg.textContent = cfg.t.sent;
   } catch {

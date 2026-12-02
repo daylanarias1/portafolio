@@ -18,7 +18,7 @@ export const site = {
   cv: { es: 'assets/cv.pdf', en: 'assets/cv-en.pdf' },
 
   /** Creá un formulario gratis en formspree.io y pegá el código aquí (ej. "xyzabcde").
-   *  Si queda vacío, el formulario abre la app de correo del visitante. */
+   *  Si queda vacío, el formulario envía por FormSubmit (gratis, sin cuenta) al `email` de arriba. */
   formspreeId: '',
 } as const;
 
