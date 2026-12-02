@@ -25,26 +25,6 @@ const esc = (v: unknown) =>
   );
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* ───────── Pantalla de bienvenida ───────── */
-(() => {
-  const intro = document.getElementById('intro');
-  if (!intro) return;
-  if (!document.documentElement.classList.contains('intro-on')) {
-    intro.remove();
-    return;
-  }
-  const finish = () => {
-    if (intro.classList.contains('done')) return;
-    intro.classList.add('done');
-    document.documentElement.classList.remove('intro-on');
-    try { sessionStorage.setItem('introSeen', '1'); } catch (e) {}
-    setTimeout(() => intro.remove(), 900);
-  };
-  setTimeout(finish, 2200);
-  intro.addEventListener('click', finish);
-  addEventListener('keydown', finish, { once: true });
-})();
-
 /* ───────── Reveal al hacer scroll ───────── */
 const io = new IntersectionObserver(
   (entries) => {

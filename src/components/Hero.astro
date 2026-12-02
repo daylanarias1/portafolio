@@ -13,11 +13,11 @@ const t = useTranslations(locale);
 <section class="hero" id="inicio">
   <div class="wrap hero-grid">
     <div>
-      <span class="pill rv"><i class="dot"></i><span>{t.avail}</span></span>
-      <h1 class="rv" style="--d:.06s">{site.shortName}<em>{t.heroEm}</em></h1>
-      <p class="lede rv" style="--d:.12s">{t.heroLede}</p>
+      <span class="pill"><i class="dot"></i><span>{t.avail}</span></span>
+      <h1>{site.shortName}<em>{t.heroEm}</em></h1>
+      <p class="lede">{t.heroLede}</p>
 
-      <div class="hero-actions rv" style="--d:.18s">
+      <div class="hero-actions">
         <a href="#proyectos" class="btn btn-primary">
           <span>{t.heroCta1}</span>
           <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
@@ -27,14 +27,14 @@ const t = useTranslations(locale);
         <a href="#contacto" class="btn btn-ghost">{t.heroCta2}</a>
       </div>
 
-      <div class="hero-meta rv" style="--d:.24s">
+      <div class="hero-meta">
         <span>{t.heroMeta1}</span>
         <span>{t.heroMeta2}</span>
         <span>{t.heroMeta3}</span>
       </div>
     </div>
 
-    <div class="portrait rv" style="--d:.1s">
+    <div class="portrait">
       <div class="frame">
         <Image src={foto} alt={t.photoAlt} widths={[360, 540, 720]} sizes="(max-width: 900px) 260px, 360px" loading="eager" fetchpriority="high" />
       </div>
