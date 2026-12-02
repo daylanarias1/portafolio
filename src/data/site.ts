@@ -6,7 +6,7 @@ export const site = {
   name: 'Daylan Arias Masis',
   shortName: 'Daylan Arias',
   initials: 'DA',
-  email: 'daylanariasmasis1@gmail.com',
+  email: 'daylanarias59@gmail.com',
   phone: '+506 8618 8511',
   phoneHref: 'tel:+50686188511',
   city: 'Cartago, Costa Rica',
