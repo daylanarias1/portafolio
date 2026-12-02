@@ -14,6 +14,9 @@ const esHref = new URL(localePath('es'), Astro.site).href;
 const enHref = new URL(localePath('en'), Astro.site).href;
 const ogImage = new URL(`${import.meta.env.BASE_URL.replace(/\/$/, '')}/assets/img/foto.png`, Astro.site).href;
 
+const fontsHref =
+  'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap';
+
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',
@@ -73,10 +76,14 @@ const jsonLd = {
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Fuentes sin bloquear el renderizado: se cargan en paralelo y se aplican al llegar -->
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
-      rel="stylesheet"
+      rel="preload"
+      as="style"
+      href={fontsHref}
+      onload="this.onload=null;this.rel='stylesheet'"
     />
+    <noscript><link rel="stylesheet" href={fontsHref} /></noscript>
 
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 

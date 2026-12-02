@@ -113,7 +113,7 @@ function onScroll() {
   toTop?.classList.toggle('show', scrollY > 700);
 }
 addEventListener('scroll', () => requestAnimationFrame(onScroll), { passive: true });
-onScroll();
+requestAnimationFrame(onScroll);
 toTop?.addEventListener('click', () =>
   scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' })
 );
