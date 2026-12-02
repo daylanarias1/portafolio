@@ -1,0 +1,61 @@
+---
+import type { Locale } from '../data/site';
+import { useTranslations } from '../i18n';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+
+const facts = [
+  [t.fk1, t.fv1b, t.fv1],
+  [t.fk2, t.fv2b, t.fv2],
+  [t.fk3, t.fv3b, t.fv3],
+  [t.fk4, t.fv4b, t.fv4],
+];
+const stats = [
+  ['2', '+', t.st1],
+  ['6', '', t.st2],
+  ['8', '', t.st3],
+  ['4', '', t.st4],
+];
+---
+
+<section id="sobre-mi">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div>
+        <span class="eyebrow"><span>{t.ebAbout}</span></span>
+        <h2>{t.aboutT}</h2>
+      </div>
+      <p class="lede">{t.aboutLede}</p>
+    </div>
+
+    <div class="about">
+      <div class="prose rv">
+        <p>{t.ab1}</p>
+        <p>{t.ab2}</p>
+        <p class="quote">{t.abQuote}</p>
+        <p>{t.ab3}</p>
+        <p>{t.ab4}</p>
+      </div>
+
+      <div class="facts rv" style="--d:.1s">
+        {facts.map(([k, strong, detail]) => (
+          <div class="card fact">
+            <span class="k">{k}</span>
+            <span class="v"><b>{strong}</b><span>{detail}</span></span>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <div class="stats">
+      {stats.map(([n, sfx, label], i) => (
+        <div class="card stat glow rv" style={`--d:${i * 0.06}s`}>
+          <b data-count={n} data-suffix={sfx}>{n}{sfx}</b>
+          <span>{label}</span>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

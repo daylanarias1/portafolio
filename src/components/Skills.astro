@@ -1,0 +1,50 @@
+---
+import type { Locale } from '../data/site';
+import { useTranslations } from '../i18n';
+import { skillGroups, skillIcons } from '../data/content';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const d = t as unknown as Record<string, string>;
+
+const titles: Record<string, [string, string]> = {
+  front: ['gFront', 'gFrontD'],
+  back: ['gBack', 'gBackD'],
+  tools: ['gTools', 'gToolsD'],
+};
+const level = (v: number) => t.lv[v >= 85 ? 2 : v >= 70 ? 1 : 0];
+---
+
+<section id="habilidades">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div>
+        <span class="eyebrow"><span>{t.ebSkills}</span></span>
+        <h2>{t.skT}</h2>
+      </div>
+      <p class="lede">{t.skLede}</p>
+    </div>
+
+    <div class="skills-grid">
+      {skillGroups.map((g, i) => (
+        <section class="card skill-col glow rv" style={`--d:${i * 0.06}s`}>
+          <h3>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+              stroke-linecap="round" stroke-linejoin="round" set:html={skillIcons[g.id]} />
+            {d[titles[g.id][0]]}
+          </h3>
+          <p>{d[titles[g.id][1]]}</p>
+          <ul class="skill-list">
+            {g.items.map(([name, value]) => (
+              <li class="skill-row">
+                <span class="top"><b>{name}</b><span>{level(value)}</span></span>
+                <span class="meter"><i data-w={value}></i></span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,57 @@
+---
+import type { Locale } from '../data/site';
+import { useTranslations } from '../i18n';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const d = t as unknown as Record<string, string>;
+
+const icons = [
+  '<circle cx="52" cy="52" r="30"/><path d="m74 74 24 24"/><path d="M42 52h20M52 42v20" stroke="var(--blue-2)"/>',
+  '<rect x="14" y="22" width="92" height="68" rx="9"/><path d="M14 40h92"/><rect x="26" y="52" width="30" height="26" rx="4" stroke="var(--blue-2)"/><path d="M66 54h30M66 64h22M66 74h26"/>',
+  '<path d="M42 36 18 60l24 24M78 36l24 24-24 24"/><path d="M67 26 53 94" stroke="var(--blue-2)"/>',
+  '<path d="M60 14c16 12 23 30 21 50H39c-2-20 5-38 21-50Z"/><circle cx="60" cy="42" r="7" stroke="var(--blue-2)"/><path d="M39 66 25 82l16 2M81 66l14 16-16 2M50 78l-2 22M70 78l2 22M60 80v18"/>',
+];
+const steps = [1, 2, 3, 4];
+---
+
+<section id="proceso">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div>
+        <span class="eyebrow"><span>{t.ebProcess}</span></span>
+        <h2>{t.prT}</h2>
+      </div>
+      <p class="lede">{t.prLede}</p>
+    </div>
+
+    <div class="process">
+      <div class="card p-sticky rv" aria-hidden="true">
+        <div class="p-stage">
+          {icons.map((icon, i) => (
+            <div class={`p-icon${i === 0 ? ' on' : ''}`} data-i={i}>
+              <svg viewBox="0 0 120 120" fill="none" stroke="var(--ink)" stroke-width="3.5"
+                stroke-linecap="round" stroke-linejoin="round" set:html={icon} />
+            </div>
+          ))}
+        </div>
+        <div class="p-bar">{steps.map((_, i) => <i class={i === 0 ? 'on' : ''}></i>)}</div>
+        <p class="p-label" id="pLabel">{t.pLabels[0]}</p>
+      </div>
+
+      <div class="steps">
+        {steps.map((n) => (
+          <article class={`step${n === 1 ? ' active' : ''}`} data-i={n - 1}>
+            <div class="step-top">
+              <span class="num">0{n}</span>
+              <h3>{d[`ps${n}t`]}</h3>
+            </div>
+            <p>{d[`ps${n}d`]}</p>
+            <p class="deliver">{d[`ps${n}e`]}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,36 @@
+---
+import type { Locale } from '../data/site';
+import { useTranslations } from '../i18n';
+import { services } from '../data/content';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const d = t as unknown as Record<string, string | string[]>;
+---
+
+<section id="servicios">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div>
+        <span class="eyebrow"><span>{t.ebServices}</span></span>
+        <h2>{t.svT}</h2>
+      </div>
+      <p class="lede">{t.svLede}</p>
+    </div>
+
+    <div class="services">
+      {services.map((s, i) => (
+        <article class="card service glow rv" style={`--d:${i * 0.06}s`}>
+          <div class="ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke={s.color} stroke-width="1.7"
+              stroke-linecap="round" stroke-linejoin="round" set:html={s.icon} />
+          </div>
+          <h3>{d[`${s.key}t`] as string}</h3>
+          <p>{d[`${s.key}d`] as string}</p>
+          <ul>{(d[`${s.key}l`] as string[]).map((x) => <li>{x}</li>)}</ul>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

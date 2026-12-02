@@ -1,0 +1,49 @@
+---
+import type { Locale } from '../data/site';
+import { useTranslations } from '../i18n';
+import { projects } from '../data/content';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const d = t as unknown as Record<string, string>;
+---
+
+<section id="proyectos">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div>
+        <span class="eyebrow"><span>{t.ebWork}</span></span>
+        <h2>{t.wkT}</h2>
+      </div>
+      <p class="lede">{t.wkLede}</p>
+    </div>
+
+    <div class="work">
+      {projects.map((p) => (
+        <article class="card case glow rv">
+          <div class={`case-visual ${p.visual}`}>
+            <svg viewBox="0 0 200 140" fill="none" stroke="var(--ink)" stroke-width="2.6"
+              stroke-linecap="round" set:html={p.svg} />
+          </div>
+          <div class="case-body">
+            <div class="case-top">
+              <span class="badge">{p.when}</span>
+              <span class="badge">{d[p.badge]}</span>
+              {'current' in p && p.current && <span class="live">{t.nowBadge}</span>}
+            </div>
+            <h3>{d[`${p.key}t`]}</h3>
+            <p class="role">{d[`${p.key}r0`]}</p>
+            <p class="sum">{d[`${p.key}s`]}</p>
+            <dl>
+              <div><dt>{t.lblProblem}</dt><dd>{d[`${p.key}p`]}</dd></div>
+              <div><dt>{t.lblSolution}</dt><dd>{d[`${p.key}so`]}</dd></div>
+              <div><dt>{t.lblResult}</dt><dd>{d[`${p.key}r`]}</dd></div>
+            </dl>
+            <div class="stack">{p.stack.map((x) => <span>{x}</span>)}</div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

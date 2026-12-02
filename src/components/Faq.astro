@@ -1,0 +1,46 @@
+---
+import type { Locale } from '../data/site';
+import { useTranslations } from '../i18n';
+import { faqKeys } from '../data/content';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const d = t as unknown as Record<string, [string, string]>;
+
+const faqs = faqKeys.map((k) => d[k]);
+
+/* Datos estructurados: Google puede mostrar estas preguntas en los resultados */
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map(([q, a]) => ({
+    '@type': 'Question',
+    name: q,
+    acceptedAnswer: { '@type': 'Answer', text: a },
+  })),
+};
+---
+
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div>
+        <span class="eyebrow"><span>{t.ebFaq}</span></span>
+        <h2>{t.fqT}</h2>
+      </div>
+      <p class="lede">{t.fqLede}</p>
+    </div>
+
+    <div class="faq">
+      {faqs.map(([q, a], i) => (
+        <details class="card rv" style={`--d:${i * 0.04}s`} open={i === 0}>
+          <summary>{q}</summary>
+          <div class="ans"><p>{a}</p></div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script type="application/ld+json" set:html={JSON.stringify(faqLd)} />

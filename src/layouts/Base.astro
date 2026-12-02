@@ -1,0 +1,99 @@
+---
+import '../styles/global.css';
+import { site, type Locale } from '../data/site';
+import { useTranslations, localePath } from '../i18n';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+
+const canonical = new URL(localePath(locale), Astro.site).href;
+const esHref = new URL(localePath('es'), Astro.site).href;
+const enHref = new URL(localePath('en'), Astro.site).href;
+const ogImage = new URL(`${import.meta.env.BASE_URL.replace(/\/$/, '')}/assets/img/foto.png`, Astro.site).href;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.name,
+  jobTitle: t.brandSub,
+  description: t.metaDesc,
+  url: canonical,
+  image: ogImage,
+  email: `mailto:${site.email}`,
+  telephone: site.phone,
+  address: { '@type': 'PostalAddress', addressLocality: 'Cartago', addressCountry: 'CR' },
+  sameAs: [site.github, site.linkedin],
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'Universidad de Costa Rica' },
+  knowsLanguage: ['es', 'en'],
+  knowsAbout: [
+    '.NET', 'C#', 'SQL Server', 'React', 'Blazor', 'Angular',
+    'React Native', 'Flutter', 'Node.js', 'Docker', 'REST APIs',
+  ],
+};
+---
+
+<!doctype html>
+<html lang={t.htmlLang} data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#000000" />
+    <title>{t.title}</title>
+    <meta name="description" content={t.metaDesc} />
+    <meta name="author" content={site.name} />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="es" href={esHref} />
+    <link rel="alternate" hreflang="en" href={enHref} />
+    <link rel="alternate" hreflang="x-default" href={esHref} />
+
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23000'/%3E%3Crect x='1' y='1' width='62' height='62' rx='14' fill='none' stroke='%23ffffff' stroke-opacity='.3' stroke-width='2'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='-apple-system,Helvetica,Arial,sans-serif' font-size='29' font-weight='700' fill='%23fff'%3EDA%3C/text%3E%3C/svg%3E"
+    />
+
+    <meta property="og:type" content="profile" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={t.title} />
+    <meta property="og:description" content={t.ogDesc} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:locale" content={locale === 'es' ? 'es_CR' : 'en_US'} />
+    <meta property="og:locale:alternate" content={locale === 'es' ? 'en_US' : 'es_CR'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={t.title} />
+    <meta name="twitter:description" content={t.ogDesc} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+    <script is:inline>
+      document.documentElement.classList.add('js');
+      try {
+        if (
+          !sessionStorage.getItem('introSeen') &&
+          !matchMedia('(prefers-reduced-motion: reduce)').matches
+        ) {
+          document.documentElement.classList.add('intro-on');
+        }
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#inicio">{t.skipToContent}</a>
+    <slot />
+  </body>
+</html>

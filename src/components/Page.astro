@@ -1,0 +1,78 @@
+---
+import Base from '../layouts/Base.astro';
+import Intro from './Intro.astro';
+import Nav from './Nav.astro';
+import Hero from './Hero.astro';
+import About from './About.astro';
+import Services from './Services.astro';
+import Process from './Process.astro';
+import Work from './Work.astro';
+import Skills from './Skills.astro';
+import Education from './Education.astro';
+import GitHub from './GitHub.astro';
+import Faq from './Faq.astro';
+import Contact from './Contact.astro';
+import Footer from './Footer.astro';
+import { site, type Locale } from '../data/site';
+import { useTranslations } from '../i18n';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+
+/* Lo que el script del cliente necesita saber */
+const appConfig = {
+  githubUser: site.githubUser,
+  formspreeId: site.formspreeId,
+  email: site.email,
+  city: site.city,
+  timezone: site.timezone,
+  locale: locale === 'es' ? 'es-CR' : 'en-US',
+  pLabels: t.pLabels,
+  t: {
+    ghFail: t.ghFail,
+    ghNoDesc: t.ghNoDesc,
+    ghEmpty: t.ghEmpty,
+    ghUpdated: t.ghUpdated,
+    errEmpty: t.errEmpty,
+    errEmail: t.errEmail,
+    opening: t.opening,
+    sending: t.sending,
+    sent: t.sent,
+    errSend: t.errSend,
+  },
+};
+---
+
+<Base locale={locale}>
+  <Intro locale={locale} />
+  <Nav locale={locale} />
+
+  <main>
+    <Hero locale={locale} />
+    <About locale={locale} />
+    <div class="wrap"><div class="rule"></div></div>
+    <Services locale={locale} />
+    <div class="wrap"><div class="rule"></div></div>
+    <Process locale={locale} />
+    <div class="wrap"><div class="rule"></div></div>
+    <Work locale={locale} />
+    <div class="wrap"><div class="rule"></div></div>
+    <Skills locale={locale} />
+    <div class="wrap"><div class="rule"></div></div>
+    <Education locale={locale} />
+    <div class="wrap"><div class="rule"></div></div>
+    <GitHub locale={locale} />
+    <div class="wrap"><div class="rule"></div></div>
+    <Faq locale={locale} />
+    <div class="wrap"><div class="rule"></div></div>
+    <Contact locale={locale} />
+  </main>
+
+  <Footer locale={locale} />
+
+  <script id="app-config" type="application/json" is:inline set:html={JSON.stringify(appConfig)} />
+  <script>
+    import '../scripts/app';
+  </script>
+</Base>

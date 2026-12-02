@@ -1,0 +1,59 @@
+---
+import { Image } from 'astro:assets';
+import foto from '../assets/foto.png';
+import { site, type Locale } from '../data/site';
+import { useTranslations, asset } from '../i18n';
+import { techs } from '../data/content';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+---
+
+<section class="hero" id="inicio">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="pill rv"><i class="dot"></i><span>{t.avail}</span></span>
+      <h1 class="rv" style="--d:.06s">{site.shortName}<em>{t.heroEm}</em></h1>
+      <p class="lede rv" style="--d:.12s">{t.heroLede}</p>
+
+      <div class="hero-actions rv" style="--d:.18s">
+        <a href="#proyectos" class="btn btn-primary">
+          <span>{t.heroCta1}</span>
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            ><path d="m6 3 5 5-5 5"></path></svg
+          >
+        </a>
+        <a href="#contacto" class="btn btn-ghost">{t.heroCta2}</a>
+      </div>
+
+      <div class="hero-meta rv" style="--d:.24s">
+        <span>{t.heroMeta1}</span>
+        <span>{t.heroMeta2}</span>
+        <span>{t.heroMeta3}</span>
+      </div>
+    </div>
+
+    <div class="portrait rv" style="--d:.1s">
+      <div class="frame">
+        <Image src={foto} alt={t.photoAlt} widths={[360, 540, 720]} sizes="(max-width: 900px) 260px, 360px" loading="eager" fetchpriority="high" />
+      </div>
+      <div class="chip chip-1">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+          ><path d="M6 4 2 8l4 4M10 4l4 4-4 4"></path></svg
+        >
+        <span><b>6</b> <span>{t.chip1}</span></span>
+      </div>
+      <div class="chip chip-2">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+          ><path d="M8 1.5 10 6l4.5.5-3.4 3.1.9 4.4L8 11.8 4 14l.9-4.4L1.5 6.5 6 6z"></path></svg
+        >
+        <span><b>2+</b> <span>{t.chip2}</span></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <ul>{[...techs, ...techs].map((x) => <li>{x}</li>)}</ul>
+</div>

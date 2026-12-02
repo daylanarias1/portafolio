@@ -1,0 +1,63 @@
+---
+import { site, type Locale } from '../data/site';
+import { useTranslations, asset } from '../i18n';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const year = new Date().getFullYear();
+---
+
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div>
+        <a href="#inicio" class="brand">
+          <span class="mark" aria-hidden="true">{site.initials}</span>
+          <span>{site.shortName}<small>{t.brandSub}</small></span>
+        </a>
+        <p>{t.fTag}</p>
+      </div>
+
+      <div class="f-col">
+        <h4>{t.fNav}</h4>
+        <ul>
+          <li><a href="#sobre-mi">{t.nAbout}</a></li>
+          <li><a href="#servicios">{t.nServices}</a></li>
+          <li><a href="#proceso">{t.nProcess}</a></li>
+          <li><a href="#proyectos">{t.nWork}</a></li>
+        </ul>
+      </div>
+
+      <div class="f-col">
+        <h4>{t.fMore}</h4>
+        <ul>
+          <li><a href="#habilidades">{t.nSkills}</a></li>
+          <li><a href="#trayectoria">{t.nPath}</a></li>
+          <li><a href="#github">{t.nGh}</a></li>
+          <li><a href={asset(site.cv)} download>{t.nCv}</a></li>
+        </ul>
+      </div>
+
+      <div class="f-col">
+        <h4>{t.fConnect}</h4>
+        <ul>
+          <li><a href={site.github} target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href={site.linkedin} target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href={`mailto:${site.email}`}>{t.chMail}</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="f-bottom">
+      <span>© {year} {site.name}. {t.rights}</span>
+      <span>{t.builtWith}</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label={t.toTop}>
+  <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M9 15V3M3.5 8.5 9 3l5.5 5.5"></path>
+  </svg>
+</button>
