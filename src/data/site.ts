@@ -15,7 +15,7 @@ export const site = {
   githubUser: 'daylanarias1',
   linkedin: 'https://www.linkedin.com/in/daylanarias',
   linkedinHandle: '/in/daylanarias',
-  cv: 'assets/cv.pdf',
+  cv: { es: 'assets/cv.pdf', en: 'assets/cv-en.pdf' },
 
   /** Creá un formulario gratis en formspree.io y pegá el código aquí (ej. "xyzabcde").
    *  Si queda vacío, el formulario abre la app de correo del visitante. */

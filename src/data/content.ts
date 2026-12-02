@@ -130,7 +130,7 @@ export const education = [
   {
     key: 'tl1',
     when: '2025',
-    logo: 'assets/img/logo-aws.svg',
+    logo: 'assets/img/logo-aws.webp',
     alt: 'AWS Educate',
     fallback: 'AWS',
     orgKey: 'tl1o',
@@ -139,7 +139,7 @@ export const education = [
   {
     key: 'tl2',
     when: '2025',
-    logo: 'assets/img/logo-ucr.svg',
+    logo: 'assets/img/logo-ucr.png',
     alt: 'Universidad de Costa Rica',
     fallback: 'UCR',
     org: 'Universidad de Costa Rica',
@@ -149,7 +149,7 @@ export const education = [
   {
     key: 'tl3',
     when: '2020',
-    logo: 'assets/img/logo-colegio.svg',
+    logo: 'assets/img/logo-colegio.jpg',
     alt: 'Colegio Omar Salazar Obando',
     fallback: 'OSO',
     orgKey: 'tl3o',
